@@ -61,7 +61,7 @@ while agenda and pages_crawled < max_pages:
     soup = BeautifulSoup(r.content, "html.parser")
 
     # get title and text and teaser
-    title = soup.title.get_text() if soup.title else ""#
+    title = soup.title.get_text() if soup.title else ""
     
     teaser = soup.find_all("p")
     text_list = []

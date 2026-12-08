@@ -4,19 +4,24 @@ from whoosh.index import open_dir
 from whoosh.query import FuzzyTerm
 from whoosh.qparser import MultifieldParser, AndGroup
 
-app = Flask(__name__)  # initialize app
-INDEX = "indexdir"  # directory where the Whoosh index is stored
+app = Flask(__name__)   # initialize app
+INDEX = "indexdir"   # directory where the Whoosh index is stored
 
 
 def search_whoosh(query):
-    if not query or not os.path.exists(INDEX):  # no query or index directory does not exist -> no result possible
+    if not query or not os.path.exists(INDEX):   # no query or index directory does not exist -> no result possible
         return []
     
     # Open the existing Whoosh index from the index directory
     ix = open_dir(INDEX)
-    results = []  # initialize an empty list to store search results
+    results = []   # initialize an empty list to store search results
     with ix.searcher() as searcher:
-        parser = MultifieldParser(["title", "content"], schema=ix.schema, termclass=FuzzyTerm, group=AndGroup)
+        parser = MultifieldParser(
+            ["title", "content"], 
+            schema=ix.schema, 
+            termclass=FuzzyTerm, 
+            group=AndGroup,
+        )
         parsed = parser.parse(query)   # clean user input query
         hits = searcher.search(parsed, limit=20)   # search the index with the parsed query, limit to 20 results
         # append all results in results list  
