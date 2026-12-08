@@ -18,8 +18,8 @@ visited = set()   # does not crawl what already was crawled
 
 # unique -> no urls multiple times; stored -> readable, ID -> identificator
 schema = Schema(
-    title=TEXT(stored=True, analyzer=StemmingAnalyzer()), 
-    content=TEXT(stored=True, analyzer=StemmingAnalyzer()), 
+    title=TEXT(stored=True, analyzer=StemmingAnalyzer()),
+    content=TEXT(stored=True, analyzer=StemmingAnalyzer()),
     url=ID(stored=True, unique=True),
 )
 
@@ -62,7 +62,7 @@ while agenda and pages_crawled < max_pages:
 
     # get title and text and teaser
     title = soup.title.get_text() if soup.title else ""
-    
+
     teaser = soup.find_all("p")
     text_list = []
     for p in teaser:
@@ -85,7 +85,7 @@ while agenda and pages_crawled < max_pages:
                 agenda.append(target)
 
 try:
-    writer.commit() 
+    writer.commit()
 except PermissionError:   # works around Error from windowsystem
     time.sleep(0.5)
     try:
