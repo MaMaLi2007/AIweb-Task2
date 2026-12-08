@@ -12,12 +12,14 @@
     <button type="submit">Search</button>
   </form>
 
-  <p><a href="/">Back to Home</a></p>
+  <p><a href="/">Back to Home</a></p> <!-- button to get back to start page -->
   <hr>
 
+  <!-- generates a unordered list with the search results from the root -->
   {% if url_list %}
     <p>{{ url_list|length }} results found:</p>
     <ul>
+      <!-- generates a link and teaser text for each url in url_list -->
       {% for item in url_list %}
         <li>
           <a href="{{ item.url }}" >

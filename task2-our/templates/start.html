@@ -5,11 +5,13 @@
     </head>
     <body>
         <h1>Search the Web</h1>
+        <!-- generates and positions the image found on the start page -->
         <img src="{{ url_for('static', filename='Cog_Hex.jpg') }}" 
             alt="Cognitive Science" 
             width="250"
             style="position: absolute; top: 20px; left: 300px;">
         <p>Ask your questions about Cognitive Science </p>
+        <!-- creates search bar and button to start search -->
         <form action='search' method='get'>
             <input name='q' type='text' placeholder="enter search term">
             <button type="submit">Search</button>
