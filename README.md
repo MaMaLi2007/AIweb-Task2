@@ -8,7 +8,6 @@ It features: an independent crawler, a woosh full-text index and a flask web int
 
 
 ## Our Extras
-## Our Extras
 - **Search engine:**
   - Fuzzy search to tolerate typos (e.g. "lingustics" instead of "linguistics")
   - Word stemming to match word variations like singular/plural or verb tenses (e.g. searching "think" can give results with "thinking")
