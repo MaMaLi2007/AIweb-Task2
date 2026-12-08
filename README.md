@@ -12,6 +12,7 @@ Search engine:
     - Fuzzy search to telarete typos (e.g. "lingustics" instead of "linguistics")
     - Word stemming to match word variations like singular/plural or verb tenses (e.g. searching "think" can give results with "thinking" )
     - Highlighted text teasers showing matching snippets directly under each result
+    
 UI: 
     - Pre-filled search bar on result page allows to directly ask follow up searches and allows little changes to be easily made
     - Custom domain-themed image on the start page
